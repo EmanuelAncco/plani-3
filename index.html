@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz: Estructuras Organizacionales en Ing. Civil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-active {
+            background-color: #F8C0C8; /* Rosa medio */
+            color: #883f5c; /* Malva oscuro */
+            font-weight: 600;
+        }
+        .card-hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Animación para la barra de progreso */
+        @keyframes fill-progress {
+            from { width: 0%; }
+        }
+        .progress-bar-inner {
+            animation: fill-progress 0.5s ease-out forwards;
+        }
+        /* Animación para el modal */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#FFF5F7] flex items-center justify-center min-h-screen p-4">
+
+    <main class="bg-white w-full max-w-5xl rounded-2xl shadow-xl p-6 md:p-10 overflow-hidden">
+        
+        <!-- Encabezado -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#883f5c]">Estructuras Organizacionales</h1>
+            <p class="text-md text-[#C77590] mt-2">Una guía interactiva para Ingeniería Civil</p>
+        </header>
+
+        <!-- Pestañas de Navegación -->
+        <div class="flex justify-center border-b-2 border-gray-200 mb-8">
+            <button id="tab-teoria" class="tab-button tab-active py-2 px-6 rounded-t-lg focus:outline-none transition-colors duration-300">Teoría y Ejemplos</button>
+            <button id="tab-quizz" class="tab-button py-2 px-6 rounded-t-lg focus:outline-none transition-colors duration-300">Quizz Interactivo</button>
+        </div>
+
+        <!-- Contenido de las Pestañas -->
+        <div id="content-container">
+
+            <!-- Sección de Teoría -->
+            <section id="content-teoria">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Tarjeta Funcional -->
+                    <div class="bg-[#FCEEEE] p-6 rounded-xl card-hover-effect">
+                        <h3 class="font-bold text-xl text-[#883f5c] mb-3 flex items-center"><i data-lucide="building-2" class="mr-2"></i>Funcional</h3>
+                        <p class="text-sm text-gray-700 mb-4">El equipo del proyecto se divide en departamentos (ej. diseño, construcción). La autoridad del Director de Proyecto es casi nula.</p>
+                        <div class="bg-white/70 p-4 rounded-lg">
+                            <p class="font-semibold text-sm text-[#C77590]">Ejemplo en Ing. Civil:</p>
+                            <p class="text-xs text-gray-600 mt-1">Una municipalidad que realiza obras menores de pavimentación. El departamento de ingeniería diseña, y el de obras ejecuta. Cada uno en su silo, con poca coordinación a nivel de "proyecto".</p>
+                        </div>
+                    </div>
+                    <!-- Tarjeta Matriz Débil -->
+                    <div class="bg-[#FCEEEE] p-6 rounded-xl card-hover-effect">
+                        <h3 class="font-bold text-xl text-[#883f5c] mb-3 flex items-center"><i data-lucide="unfold-vertical" class="mr-2"></i>Matriz - Débil</h3>
+                        <p class="text-sm text-gray-700 mb-4">El Director de Proyecto actúa más como un coordinador. La autoridad principal sigue en los gerentes funcionales.</p>
+                        <div class="bg-white/70 p-4 rounded-lg">
+                             <p class="font-semibold text-sm text-[#C77590]">Ejemplo en Ing. Civil:</p>
+                            <p class="text-xs text-gray-600 mt-1">En una consultora, un ingeniero necesita validar un estudio de suelos para un proyecto. Él coordina con el jefe de geotecnia, pero no tiene autoridad directa sobre ese departamento.</p>
+                        </div>
+                    </div>
+                    <!-- Tarjeta Matriz Balanceada -->
+                    <div class="bg-[#FCEEEE] p-6 rounded-xl card-hover-effect">
+                        <h3 class="font-bold text-xl text-[#883f5c] mb-3 flex items-center"><i data-lucide="scale" class="mr-2"></i>Matriz - Balanceada</h3>
+                        <p class="text-sm text-gray-700 mb-4">La autoridad es compartida entre el Director del Proyecto y los gerentes funcionales. Requiere mucha comunicación.</p>
+                        <div class="bg-white/70 p-4 rounded-lg">
+                             <p class="font-semibold text-sm text-[#C77590]">Ejemplo en Ing. Civil:</p>
+                            <p class="text-xs text-gray-600 mt-1">El diseño de un nuevo centro comercial. El Director de Proyecto y el Jefe de Estructuras tienen igual poder de decisión sobre los planos y recursos de ingeniería.</p>
+                        </div>
+                    </div>
+                     <!-- Tarjeta Matriz Fuerte -->
+                    <div class="bg-[#FCEEEE] p-6 rounded-xl card-hover-effect">
+                        <h3 class="font-bold text-xl text-[#883f5c] mb-3 flex items-center"><i data-lucide="swords" class="mr-2"></i>Matriz - Fuerte</h3>
+                        <p class="text-sm text-gray-700 mb-4">El Director de Proyecto tiene autoridad considerable y trabaja a tiempo completo. Tiene más poder que los gerentes funcionales.</p>
+                        <div class="bg-white/70 p-4 rounded-lg">
+                             <p class="font-semibold text-sm text-[#C77590]">Ejemplo en Ing. Civil:</p>
+                            <p class="text-xs text-gray-600 mt-1">La construcción de una línea de metro. El Director de Proyecto tiene un equipo dedicado y puede exigir recursos (maquinaria, personal) a los departamentos funcionales.</p>
+                        </div>
+                    </div>
+                     <!-- Tarjeta Orientado a Proyectos -->
+                    <div class="bg-[#FCEEEE] p-6 rounded-xl card-hover-effect">
+                        <h3 class="font-bold text-xl text-[#883f5c] mb-3 flex items-center"><i data-lucide="target" class="mr-2"></i>Orientado a Proyectos</h3>
+                        <p class="text-sm text-gray-700 mb-4">El equipo reporta directamente al Director de Proyecto, quien tiene autoridad y control total. Se crea una organización para el proyecto.</p>
+                        <div class="bg-white/70 p-4 rounded-lg">
+                             <p class="font-semibold text-sm text-[#C77590]">Ejemplo en Ing. Civil:</p>
+                            <p class="text-xs text-gray-600 mt-1">Un consorcio creado específicamente para construir una gran represa hidroeléctrica. Todo el personal, desde ingenieros hasta administrativos, trabaja 100% para ese único proyecto.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Quizz -->
+            <section id="content-quizz" class="hidden">
+                <div id="quiz-container" class="w-full max-w-2xl mx-auto">
+                    <!-- Contenido del quiz se genera dinámicamente -->
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Modal de Feedback -->
+    <div id="feedback-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div id="modal-content" class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center modal-fade-in">
+            <h2 id="modal-title" class="text-3xl font-bold mb-4"></h2>
+            <p id="modal-explanation" class="text-gray-600 mb-6"></p>
+            <button id="modal-next-btn" class="bg-[#883f5c] text-white font-bold py-2 px-8 rounded-full hover:bg-[#C77590] transition-colors duration-300 focus:outline-none">Siguiente</button>
+        </div>
+    </div>
+
+
+    <script>
+        lucide.createIcons();
+
+        // --- DATOS DEL QUIZZ ---
+        const quizData = [
+            {
+                question: "En una constructora, un ingeniero de costos es asignado para apoyar en la licitación de un puente. Su jefe directo sigue siendo el Gerente de Finanzas, y el rol del 'director' de la licitación es solo coordinar. ¿Qué estructura es?",
+                options: ["Funcional", "Matriz Débil", "Matriz Fuerte", "Orientado a Proyectos"],
+                correctAnswer: "Matriz Débil",
+                explanation: "Correcto. La estructura es Matriz Débil porque el director del proyecto tiene poca autoridad y actúa como un coordinador, mientras que el poder real reside en el gerente funcional (Finanzas)."
+            },
+            {
+                question: "Se forma un consorcio internacional exclusivamente para construir un nuevo aeropuerto. Se contrata un Director General para el proyecto con control total sobre el presupuesto y el personal. ¿Qué tipo de organización es?",
+                options: ["Funcional", "Matriz Balanceada", "Orientado a Proyectos", "Matriz Débil"],
+                correctAnswer: "Orientado a Proyectos",
+                explanation: "¡Excelente! Es Orientado a Proyectos. Se crea una organización completa y autónoma dedicada 100% al proyecto, dándole al director la máxima autoridad."
+            },
+            {
+                question: "Una firma de ingeniería grande tiene departamentos de Hidráulica, Estructuras y Geotecnia. Un proyecto para un canal de irrigación requiere trabajo de los tres. Los jefes de cada departamento asignan tareas a su personal. ¿Qué estructura predomina?",
+                options: ["Funcional", "Matriz Fuerte", "Orientado a Proyectos", "Matriz Balanceada"],
+                correctAnswer: "Funcional",
+                explanation: "Así es. En una estructura Funcional, el trabajo se organiza por departamentos especializados. La lealtad del equipo está con su gerente funcional, no con un director de proyecto."
+            },
+            {
+                question: "Para la construcción de un hospital de alta complejidad, el Director de Proyecto tiene un presupuesto asignado, un equipo dedicado a tiempo completo y una autoridad superior a la de los gerentes de departamento para tomar decisiones clave. ¿De qué estructura hablamos?",
+                options: ["Matriz Débil", "Funcional", "Matriz Fuerte", "Matriz Balanceada"],
+                correctAnswer: "Matriz Fuerte",
+                explanation: "¡Muy bien! Esto es una Matriz Fuerte. El Director de Proyecto tiene un poder y una dedicación significativamente mayores que los de los gerentes funcionales, lo que es típico en proyectos grandes y prioritarios."
+            },
+            {
+                question: "Eres el Ing. Residente de una obra por contrata para un Gobierno Regional. Constantemente, un Inspector de Obras (empleado del gobierno) supervisa y deja observaciones en el cuaderno de obra. ¿Qué tipo de influencia matricial ejerce el inspector?",
+                options: ["Funcional", "Matriz Fuerte", "Matriz Débil", "Orientado a Proyectos"],
+                correctAnswer: "Matriz Débil",
+                explanation: "Correcto. El Inspector tiene poder funcional (representa al cliente) pero no autoridad directa sobre tu proyecto. Ejerce una influencia de 'matriz débil' al supervisar y recomendar, pero no gestiona tus recursos."
+            },
+            {
+                question: "Una empresa te subcontrata exclusivamente para que realices las estructuras de un colegio. Eres el Ing. Residente de esa parte específica, con tu propio equipo y un precio pactado. Para la empresa principal, ¿qué estructura representa tu rol?",
+                options: ["Orientado a Proyectos", "Funcional", "Matriz Balanceada", "Matriz Fuerte"],
+                correctAnswer: "Orientado a Proyectos",
+                explanation: "¡Exacto! Aunque eres parte de un proyecto más grande, tu empresa está organizada de forma 'Orientada a Proyectos' para esa tarea específica. Tienes un objetivo claro, un equipo y reportas como una unidad."
+            },
+            {
+                question: "En una empresa privada, te encargan un nuevo proyecto de diseño de un edificio, pero debes seguir con tus tareas habituales de supervisión de otras obras menores. La autoridad sobre tu tiempo y recursos está dividida. ¿Qué estructura es esta?",
+                options: ["Matriz Débil", "Orientado a Proyectos", "Funcional", "Matriz Balanceada"],
+                correctAnswer: "Matriz Balanceada",
+                explanation: "¡Perfecto! Esto es una Matriz Balanceada. Tu lealtad y recursos están divididos entre tus deberes funcionales existentes y las nuevas responsabilidades del proyecto, compartiendo poder con otros gerentes."
+            },
+            {
+                question: "Como Ing. Residente contratado por una municipalidad para una obra por administración directa, apenas terminas una, te asignan otra. Tu jefe es el Gerente de Obras de la municipalidad. ¿En qué tipo de organización trabajas?",
+                options: ["Matriz Fuerte", "Funcional", "Orientado a Proyectos", "Matriz Débil"],
+                correctAnswer: "Funcional",
+                explanation: "Así es. Trabajas en una estructura Funcional. Eres parte del departamento de obras y te asignan proyectos secuencialmente. El poder y la organización están en los gerentes de departamento, no en los proyectos individuales."
+            },
+            {
+                question: "En un proyecto de diseño de un puente atirantado, el Director de Proyecto y el Gerente de Ingeniería tienen exactamente la misma autoridad para aprobar planos y solicitar recursos. Las decisiones importantes se toman en conjunto. Esta situación describe una:",
+                options: ["Matriz Débil", "Matriz Balanceada", "Funcional", "Matriz Fuerte"],
+                correctAnswer: "Matriz Balanceada",
+                explanation: "¡Muy bien! La igualdad de poder y la necesidad de negociación constante entre el director del proyecto y el gerente funcional son las características distintivas de una Matriz Balanceada."
+            },
+            {
+                question: "Una pequeña empresa de consultoría de estructuras gana un gran proyecto para revisar el diseño sísmico de 10 hospitales. Dedican a todo su personal (5 ingenieros) exclusivamente a este proyecto durante un año. ¿Cómo se ha organizado la empresa para este trabajo?",
+                options: ["Funcional", "Orientado a Proyectos", "Matriz Débil", "Matriz Fuerte"],
+                correctAnswer: "Orientado a Proyectos",
+                explanation: "¡Correcto! La empresa ha adoptado una estructura Orientada a Proyectos. Todo el equipo y los recursos se han alineado y dedicado por completo a un único y gran proyecto."
+            }
+        ];
+
+
+        // --- LÓGICA DE LA APLICACIÓN ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contentSections = {
+                teoria: document.getElementById('content-teoria'),
+                quizz: document.getElementById('content-quizz')
+            };
+            const quizContainer = document.getElementById('quiz-container');
+            const feedbackModal = document.getElementById('feedback-modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalTitle = document.getElementById('modal-title');
+            const modalExplanation = document.getElementById('modal-explanation');
+            const modalNextBtn = document.getElementById('modal-next-btn');
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+
+            // --- Manejo de Pestañas ---
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Desactivar todas las pestañas
+                    tabs.forEach(t => t.classList.remove('tab-active'));
+                    // Activar la pestaña clickeada
+                    tab.classList.add('tab-active');
+
+                    // Ocultar todos los contenidos
+                    Object.values(contentSections).forEach(section => section.classList.add('hidden'));
+                    
+                    // Mostrar el contenido correspondiente
+                    const contentId = `content-${tab.id.split('-')[1]}`;
+                    document.getElementById(contentId).classList.remove('hidden');
+
+                    // Si se cambia a la pestaña de quizz, se inicia o reinicia
+                    if (tab.id === 'tab-quizz') {
+                        startQuiz();
+                    }
+                });
+            });
+
+            // --- Lógica del Quizz ---
+            function startQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                showQuestion();
+            }
+
+            function showQuestion() {
+                const questionData = quizData[currentQuestionIndex];
+                const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+
+                quizContainer.innerHTML = `
+                    <div class="mb-4">
+                        <p class="text-sm font-semibold text-[#C77590]">Pregunta ${currentQuestionIndex + 1} de ${quizData.length}</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                            <div class="bg-[#F8C0C8] h-2.5 rounded-full progress-bar-inner" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    <h2 class="text-2xl font-semibold text-[#883f5c] mb-6">${questionData.question}</h2>
+                    <div id="options-container" class="grid grid-cols-1 gap-4">
+                        ${questionData.options.map(option => `
+                            <button class="option-btn w-full bg-[#FCEEEE] text-left p-4 rounded-lg text-gray-800 hover:bg-[#F8C0C8] hover:text-[#883f5c] transition-colors duration-300 focus:outline-none">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+
+                document.querySelectorAll('.option-btn').forEach(button => {
+                    button.addEventListener('click', selectAnswer);
+                });
+            }
+
+            function selectAnswer(e) {
+                const selectedOption = e.target.innerText;
+                const questionData = quizData[currentQuestionIndex];
+                const isCorrect = selectedOption === questionData.correctAnswer;
+
+                if (isCorrect) {
+                    score++;
+                    modalTitle.innerText = "¡Correcto!";
+                    modalTitle.className = "text-3xl font-bold mb-4 text-green-600";
+                } else {
+                    modalTitle.innerText = "Incorrecto";
+                    modalTitle.className = "text-3xl font-bold mb-4 text-red-600";
+                }
+                modalExplanation.innerText = questionData.explanation;
+                feedbackModal.classList.remove('hidden');
+            }
+            
+            modalNextBtn.addEventListener('click', () => {
+                currentQuestionIndex++;
+                feedbackModal.classList.add('hidden');
+                if (currentQuestionIndex < quizData.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            });
+
+            function showResults() {
+                quizContainer.innerHTML = `
+                    <div class="text-center p-8 bg-[#FCEEEE] rounded-xl">
+                        <h2 class="text-3xl font-bold text-[#883f5c] mb-4">¡Quizz Completado!</h2>
+                        <p class="text-xl text-gray-700 mb-6">Tu puntuación final es:</p>
+                        <p class="text-6xl font-bold text-[#883f5c] mb-8">${score} / ${quizData.length}</p>
+                        <button id="restart-btn" class="bg-[#883f5c] text-white font-bold py-3 px-10 rounded-full hover:bg-[#C77590] transition-colors duration-300 focus:outline-none">
+                            Intentar de Nuevo
+                        </button>
+                    </div>
+                `;
+                document.getElementById('restart-btn').addEventListener('click', startQuiz);
+            }
+        });
+    </script>
+</body>
+</html>
+
